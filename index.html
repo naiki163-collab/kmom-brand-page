@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>케이맘 | 아이와 가볼만한 곳, 여행팁</title>
+<meta name="description" content="유아교육 전공맘이 직접 다녀온 수원·경기 아이와 여행 정보. 실내 코스, 축제, 체험 후기를 정리합니다.">
+<meta property="og:title" content="케이맘 | 아이와 가볼만한 곳, 여행팁">
+<meta property="og:description" content="7살 딸맘이 직접 검증한 수원·경기 아이와 여행 정보">
+<meta name="theme-color" content="#ff7a59">
+<style>
+  :root {
+    --coral: #ff7a59;
+    --coral-dark: #e8603f;
+    --teal: #2f6f73;
+    --cream: #fff8f2;
+    --ink: #222a33;
+    --muted: #6b7480;
+    --line: #ece4dc;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.65;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header / hero */
+  .hero {
+    background: linear-gradient(160deg, #ffb39c 0%, var(--coral) 45%, #f0765a 100%);
+    color: var(--white);
+    padding: 64px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; right: -80px; bottom: -120px;
+    width: 340px; height: 340px; border-radius: 50%;
+    background: rgba(255,255,255,.12);
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,.22);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .hero h1 {
+    margin: 18px 0 10px;
+    font-size: clamp(32px, 6vw, 52px);
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+  }
+  .hero p.lead { margin: 0; font-size: 18px; max-width: 620px; opacity: .97; }
+  .hero-cta { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-size: 15px;
+    font-family: inherit;
+  }
+  .btn-light { background: var(--white); color: var(--coral-dark); }
+  .btn-light:hover { background: #fff3ee; }
+  .btn-ghost { background: transparent; color: var(--white); border-color: rgba(255,255,255,.7); }
+  .btn-ghost:hover { background: rgba(255,255,255,.14); }
+
+  /* Sections */
+  section { padding: 56px 0; }
+  section.alt { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.3px; }
+  .sub { margin: 0 0 28px; color: var(--muted); }
+  .eyebrow { color: var(--teal); font-weight: 700; font-size: 14px; margin: 0 0 4px; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: center; }
+  .about-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 26px;
+  }
+  .about-card ul { margin: 0; padding-left: 20px; }
+  .about-card li { margin: 6px 0; }
+  .stat-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .stat {
+    flex: 1 1 110px;
+    background: #fff3ee;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+  .stat b { display: block; font-size: 20px; color: var(--coral-dark); }
+  .stat span { font-size: 12px; color: var(--muted); }
+
+  /* Topics */
+  .topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .topic {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px;
+  }
+  .topic .icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: #e6f2f2; color: var(--teal);
+    display: grid; place-items: center; font-weight: 800; margin-bottom: 12px;
+  }
+  .topic h3 { margin: 0 0 6px; font-size: 18px; }
+  .topic p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* Channels */
+  .channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .channel {
+    display: block;
+    text-decoration: none;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .channel:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(34,42,51,.08); }
+  .channel .name { font-weight: 800; font-size: 17px; }
+  .channel .handle { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .channel .desc { margin-top: 10px; font-size: 14px; }
+  .channel .go { margin-top: 14px; color: var(--coral-dark); font-weight: 700; font-size: 14px; }
+  .ig-dot { color: #dd2a7b; }
+  .th-dot { color: #111; }
+  .bl-dot { color: #03c75a; }
+
+  /* Contact */
+  .contact-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; align-items: start; }
+  .contact-info {
+    background: var(--teal);
+    color: var(--white);
+    border-radius: 18px;
+    padding: 26px;
+  }
+  .contact-info h3 { margin: 0 0 10px; font-size: 20px; }
+  .contact-info ul { margin: 0; padding-left: 18px; }
+  .contact-info li { margin: 6px 0; font-size: 15px; }
+  .contact-info a { color: var(--white); font-weight: 700; }
+  form {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 26px;
+  }
+  .field { margin-bottom: 14px; }
+  label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+  .req { color: var(--coral-dark); }
+  input, select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d9d2ca;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 15px;
+    background: #fff;
+    color: var(--ink);
+  }
+  textarea { min-height: 130px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #ffc9b8; border-color: var(--coral); }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; font-weight: 400; }
+  .check input { width: auto; margin-top: 4px; }
+  .submit {
+    width: 100%;
+    background: var(--coral);
+    color: var(--white);
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .submit:hover { background: var(--coral-dark); }
+  .submit:disabled { opacity: .6; cursor: not-allowed; }
+  .hp { position: absolute; left: -9999px; height: 0; width: 0; overflow: hidden; }
+  .status { margin-top: 12px; font-size: 14px; display: none; padding: 12px; border-radius: 10px; }
+  .status.ok { display: block; background: #e7f7ee; color: #14623a; }
+  .status.err { display: block; background: #fde8e4; color: #8a2d1b; }
+  .status a { font-weight: 700; }
+
+  footer { padding: 28px 0 40px; color: var(--muted); font-size: 13px; text-align: center; }
+
+  @media (max-width: 800px) {
+    .about-grid, .contact-wrap { grid-template-columns: 1fr; }
+    .topics, .channels { grid-template-columns: 1fr; }
+    .hero { padding: 48px 0 60px; }
+    section { padding: 44px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">유아교육 전공맘 · 7살 딸맘</span>
+    <h1>케이맘</h1>
+    <p class="lead">아이와 함께 갈 만한 곳을 직접 다녀와서 정리합니다. 수원·화성·동탄 중심의 실내 코스, 축제, 체험 후기를 한곳에서 확인하세요.</p>
+    <div class="hero-cta">
+      <a class="btn btn-light" href="#contact">문의하기</a>
+      <a class="btn btn-ghost" href="#channels">채널 보기</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <p class="eyebrow">ABOUT</p>
+      <h2>직접 가고, 직접 확인한 정보만</h2>
+      <p class="sub">협찬이나 초대권을 받은 경우에는 글 안에 명확히 표기합니다. 동선, 준비물, 운영 시간까지 실제 방문 기준으로 정리합니다.</p>
+    </div>
+    <div class="about-card">
+      <ul>
+        <li>유아교육을 전공한 엄마가 보는 아이 눈높이 여행 정보</li>
+        <li>수원·화성·동탄 중심, 경기 남부 여행 코스</li>
+        <li>무료 입장, 예약 필요 여부, 주차 팁까지 정리</li>
+      </ul>
+      <div class="stat-row">
+        <div class="stat"><b>2,600+</b><span>인스타 팔로워</span></div>
+        <div class="stat"><b>25,000+</b><span>블로그 누적 방문</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="topics">
+  <div class="wrap">
+    <p class="eyebrow">CONTENTS</p>
+    <h2>자주 찾는 주제</h2>
+    <p class="sub">아이와 나들이를 준비할 때 필요한 정보를 주제별로 모았습니다.</p>
+    <div class="topics">
+      <article class="topic">
+        <div class="icon">01</div>
+        <h3>실내 나들이 코스</h3>
+        <p>비 오는 날, 추운 날에도 갈 수 있는 실내 체험과 동선을 정리합니다.</p>
+      </article>
+      <article class="topic">
+        <div class="icon">02</div>
+        <h3>축제 · 행사 총정리</h3>
+        <p>기간, 프로그램, 스탬프 투어, 주차 정보까지 방문 전에 필요한 내용을 담습니다.</p>
+      </article>
+      <article class="topic">
+        <div class="icon">03</div>
+        <h3>체험 후기 · 육아 팁</h3>
+        <p>직접 다녀온 체험 후기와 집에서 해볼 수 있는 놀이 아이디어를 공유합니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="channels">
+  <div class="wrap">
+    <p class="eyebrow">CHANNELS</p>
+    <h2>여기서 만나요</h2>
+    <p class="sub">같은 아이디 kmom_travel로 운영하는 채널입니다. 원하는 곳에서 확인하세요.</p>
+    <div class="channels">
+      <a class="channel" href="https://www.instagram.com/kmom_travel" target="_blank" rel="noopener">
+        <div class="name"><span class="ig-dot">●</span> 인스타그램</div>
+        <div class="handle">@kmom_travel</div>
+        <div class="desc">수원 실내 코스, 협찬 후기, 고정 게시물 모음</div>
+        <div class="go">인스타에서 보기 →</div>
+      </a>
+      <a class="channel" href="https://www.threads.net/@kmom_travel" target="_blank" rel="noopener">
+        <div class="name"><span class="th-dot">●</span> 스레드</div>
+        <div class="handle">@kmom_travel</div>
+        <div class="desc">짧은 여행 팁과 축제 소식을 가볍게 나눠요</div>
+        <div class="go">스레드에서 보기 →</div>
+      </a>
+      <a class="channel" href="https://m.blog.naver.com/kmomtravel" target="_blank" rel="noopener">
+        <div class="name"><span class="bl-dot">●</span> 네이버 블로그</div>
+        <div class="handle">kmomtravel</div>
+        <div class="desc">코스, 축제, 체험을 자세히 정리한 글 모음</div>
+        <div class="go">블로그에서 보기 →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">CONTACT</p>
+    <h2>문의하기</h2>
+    <p class="sub">협찬, 코스 질문, 제휴 문의를 남겨 주세요. 확인 후 입력하신 연락처로 답변드립니다.</p>
+    <div class="contact-wrap">
+      <aside class="contact-info">
+        <h3>문의 전에 확인해 주세요</h3>
+        <ul>
+          <li>협찬·광고 문의: 제안 내용, 일정, 진행 방식을 함께 적어 주세요.</li>
+          <li>코스 질문: 방문 날짜와 아이 나이를 알려 주시면 더 정확히 답변할 수 있어요.</li>
+          <li>답변은 보통 영업일 기준 2~3일 안에 드립니다.</li>
+        </ul>
+        <p style="margin-top:16px;font-size:14px;">메일로 직접 보내셔도 됩니다.<br><a href="mailto:kmomtravel@naver.com">kmomtravel@naver.com</a></p>
+      </aside>
+
+      <form id="inquiry-form" novalidate>
+        <div class="field">
+          <label for="type">문의 유형 <span class="req">*</span></label>
+          <select id="type" name="type" required>
+            <option value="">선택해 주세요</option>
+            <option value="협찬·광고">협찬·광고 제안</option>
+            <option value="코스 질문">여행 코스 질문</option>
+            <option value="제휴·기타">제휴·기타 문의</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="name">이름 또는 닉네임 <span class="req">*</span></label>
+          <input id="name" name="name" type="text" maxlength="40" required>
+        </div>
+        <div class="field">
+          <label for="contact">연락처 (이메일 또는 전화번호) <span class="req">*</span></label>
+          <input id="contact" name="contact" type="text" maxlength="100" required>
+          <div class="hint">답변 받을 연락처를 정확히 입력해 주세요.</div>
+        </div>
+        <div class="field">
+          <label for="message">문의 내용 <span class="req">*</span></label>
+          <textarea id="message" name="message" maxlength="2000" required></textarea>
+        </div>
+        <div class="field">
+          <label class="check"><input id="agree" type="checkbox" required> 입력하신 정보는 문의 답변 목적에만 사용하며, 답변 후 지체 없이 삭제합니다. <span class="req">(필수)</span></label>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label>웹사이트 <input id="website" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <button class="submit" id="submit-btn" type="submit">문의 보내기</button>
+        <div class="status" id="status" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 케이맘 (kmom_travel)</div>
+    <div style="margin-top:6px;">문의 메일 <a href="mailto:kmomtravel@naver.com">kmomtravel@naver.com</a></div>
+  </div>
+</footer>
+
+<script>
+  // Supabase 연결 설정. supabase/schema.sql을 실행한 뒤 아래 두 값을 프로젝트 값으로 바꾸세요.
+  // anon key는 공개되어도 괜찮은 키이고, 테이블 권한은 schema.sql의 RLS 정책으로 제한합니다.
+  const SUPABASE_URL = 'https://YOUR_PROJECT_REF.supabase.co';
+  const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+  const SUPABASE_CONFIGURED = !SUPABASE_URL.includes('YOUR_PROJECT_REF') && !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE');
+  const CONTACT_EMAIL = 'kmomtravel@naver.com';
+
+  const form = document.getElementById('inquiry-form');
+  const statusEl = document.getElementById('status');
+  const submitBtn = document.getElementById('submit-btn');
+
+  function showStatus(kind, html) {
+    statusEl.className = 'status ' + kind;
+    statusEl.innerHTML = html;
+  }
+
+  function mailtoFallback(data) {
+    const subject = encodeURIComponent('[케이맘 문의] ' + data.type);
+    const body = encodeURIComponent(
+      '이름: ' + data.name + '\n' +
+      '연락처: ' + data.contact + '\n\n' +
+      data.message
+    );
+    return 'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + body;
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    statusEl.className = 'status';
+    statusEl.innerHTML = '';
+
+    // 스팸 방지: 숨긴 칸이 채워져 있으면 봇으로 보고 조용히 종료합니다.
+    if (document.getElementById('website').value) return;
+
+    const data = {
+      type: form.type.value.trim(),
+      name: form.name.value.trim(),
+      contact: form.contact.value.trim(),
+      message: form.message.value.trim(),
+    };
+
+    if (!data.type || !data.name || !data.contact || !data.message || !form.agree.checked) {
+      showStatus('err', '필수 항목을 모두 입력하고 동의해 주세요.');
+      return;
+    }
+
+    if (!SUPABASE_CONFIGURED) {
+      window.location.href = mailtoFallback(data);
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = '보내는 중...';
+
+    try {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/inquiries', {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal',
+        },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      form.reset();
+      showStatus('ok', '문의가 접수되었습니다. 확인 후 입력하신 연락처로 답변드릴게요.');
+    } catch (err) {
+      showStatus('err', '전송에 실패했습니다. 잠시 후 다시 시도하시거나 <a href="' + mailtoFallback(data) + '">메일로 보내기</a>를 이용해 주세요.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = '문의 보내기';
+    }
+  });
+</script>
+</body>
+</html>
