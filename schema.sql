@@ -18,4 +18,9 @@ create policy "anon can insert inquiries"
   to anon
   with check (true);
 
+
+-- Data API(anon 역할)가 문의를 넣을 수 있도록 권한을 줍니다. 읽기 권한은 주지 않습니다.
+grant insert on public.inquiries to anon;
+grant usage on all sequences in schema public to anon;
+
 -- 운영자는 Supabase 대시보드(Table Editor)에서 확인합니다.
